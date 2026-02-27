@@ -1,0 +1,251 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #333;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.header {
+  background: #0a1f44;
+  color: #fff;
+  padding: 15px 0;
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  width: 150px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.btn-nav {
+  background: #ffcc00;
+  padding: 8px 15px;
+  border-radius: 20px;
+  color: #000 !important;
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url("img/hero.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.btn-primary {
+  background: #ffcc00;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  color: #000;
+  font-weight: bold;
+  display: inline-block;
+  margin-top: 20px;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #ffaa00;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.bg-light {
+  background: #f4f4f4;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card, .news-card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,.1);
+  transition: 0.3s;
+}
+
+.card:hover, .news-card:hover {
+  transform: translateY(-10px);
+}
+
+.news-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #0a1f44;
+  color: #fff;
+}
+/* ===== IMAGEM MODERNA PREMIUM ===== */
+
+.grid-2 img {
+  width: 100%;
+  max-width: 420px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 25px;
+  padding: 5px; /* Espaço para borda degradê */
+  background: linear-gradient(135deg, #0a1f44, #1e90ff, #ffcc00);
+  background-size: 300% 300%;
+  animation: gradientMove 6s ease infinite;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  transition: all 0.4s ease;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Animação do degradê */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Efeito hover elegante */
+.grid-2 img:hover {
+  transform: scale(1.06) translateY(-8px);
+  box-shadow: 0 25px 55px rgba(0,0,0,0.35);
+}
+
+/* Animação suave ao carregar */
+.grid-2 img {
+  opacity: 0;
+  transform: translateY(40px);
+  animation: fadeUp 1s ease forwards 0.3s, gradientMove 6s ease infinite;
+}
+/* ===== PADRONIZAR IMAGENS DAS NOTÍCIAS ===== */
+
+.news-card img {
+  width: 100%;
+  height: 220px;          /* Altura fixa igual para todas */
+  object-fit: cover;      /* Corta sem deformar */
+  border-radius: 15px;
+  margin-bottom: 15px;
+  transition: transform 0.4s ease;
+}
+
+/* Hover moderno */
+.news-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Responsivo para celular */
+@media (max-width: 900px) {
+  .news-card img {
+    height: 200px;
+  }
+}
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsivo */
+@media (max-width: 900px) {
+  .grid-2 img {
+    max-width: 100%;
+    height: 220px;
+  }
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: -100%;
+    flex-direction: column;
+    background: #0a1f44;
+    width: 200px;
+    padding: 20px;
+    transition: 0.3s;
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+  
+}
